@@ -1,0 +1,78 @@
+From c03443ebc34fc8ca58d6b70a83b7655e4e218ac0 Mon Sep 17 00:00:00 2001
+From: kucingoranye <ardiantow04@gmail.com>
+Date: Mon, 7 Dec 2026 10:45:03 +0700
+Subject: [PATCH] security: selinux: static symbol for bakasu
+
+Signed-off-by: kucingoranye <ardiantow04@gmail.com>
+---
+ security/selinux/hooks.c       | 4 ++--
+ security/selinux/selinuxfs.c   | 2 +-
+ security/selinux/ss/services.c | 6 +++---
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 8e246dd438e9..837c6ca42da6 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -1330,7 +1330,7 @@ static int selinux_genfs_get_sid(struct dentry *dentry,
+ }
+ 
+ /* The inode's security attributes must be initialized before first use. */
+-static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)
++int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)
+ {
+ 	struct superblock_security_struct *sbsec = NULL;
+ 	struct inode_security_struct *isec = selinux_inode(inode);
+@@ -3119,7 +3119,7 @@ static bool has_cap_mac_admin(bool audit)
+ 	return true;
+ }
+ 
+-static int selinux_inode_setxattr(struct dentry *dentry, const char *name,
++int selinux_inode_setxattr(struct dentry *dentry, const char *name,
+ 				  const void *value, size_t size, int flags)
+ {
+ 	struct inode *inode = d_backing_inode(dentry);
+diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
+index d93fd1a98163..5705f373b444 100644
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -265,7 +265,7 @@ static int sel_mmap_handle_status(struct file *filp,
+ 			       size, vma->vm_page_prot);
+ }
+ 
+-static const struct file_operations sel_handle_status_ops = {
++const struct file_operations sel_handle_status_ops = {
+ 	.open		= sel_open_handle_status,
+ 	.read		= sel_read_handle_status,
+ 	.mmap		= sel_mmap_handle_status,
+diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
+index e545f7d07369..f3d9485581aa 100644
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -94,7 +94,7 @@ static int context_struct_to_string(struct policydb *policydb,
+ 				    char **scontext,
+ 				    u32 *scontext_len);
+ 
+-static void context_struct_compute_av(struct policydb *policydb,
++void context_struct_compute_av(struct policydb *policydb,
+ 				      struct context *scontext,
+ 				      struct context *tcontext,
+ 				      u16 tclass,
+@@ -454,7 +454,7 @@ static int dump_masked_av_helper(void *k, void *d, void *args)
+ 	return 0;
+ }
+ 
+-static void security_dump_masked_av(struct policydb *policydb,
++void security_dump_masked_av(struct policydb *policydb,
+ 				    struct context *scontext,
+ 				    struct context *tcontext,
+ 				    u16 tclass,
+@@ -619,7 +619,7 @@ void services_compute_xperms_drivers(
+  * Compute access vectors and extended permissions based on a context
+  * structure pair for the permissions in a particular class.
+  */
+-static void context_struct_compute_av(struct policydb *policydb,
++void context_struct_compute_av(struct policydb *policydb,
+ 				      struct context *scontext,
+ 				      struct context *tcontext,
+ 				      u16 tclass,
