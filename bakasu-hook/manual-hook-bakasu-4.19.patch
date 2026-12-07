@@ -1,4 +1,4 @@
-From beb1c2aac2f1ce419bf39bbaf72b670b238f7bce Mon Sep 17 00:00:00 2001
+From 1eac3167e94f5ab1453449fa1673cc4b6f42b735 Mon Sep 17 00:00:00 2001
 From: kucingoranye <ardiantow04@gmail.com>
 Date: Mon, 7 Dec 2026 10:38:23 +0700
 Subject: [PATCH] add manual hook bakasu
@@ -10,9 +10,9 @@ Signed-off-by: kucingoranye <ardiantow04@gmail.com>
  fs/open.c             |  9 +++++++++
  fs/read_write.c       | 10 ++++++++++
  fs/stat.c             | 23 +++++++++++++++++++++++
- kernel/reboot.c       |  5 +++++
+ kernel/reboot.c       |  8 ++++++++
  kernel/sys.c          |  8 ++++++++
- 7 files changed, 84 insertions(+)
+ 7 files changed, 87 insertions(+)
 
 diff --git a/drivers/input/input.c b/drivers/input/input.c
 index 70ffffea3e58..b5b69ea0f9dd 100644
@@ -192,7 +192,7 @@ index 376543199b5a..cad16e296503 100644
  	if (error)
  		return error;
 diff --git a/kernel/reboot.c b/kernel/reboot.c
-index 9f6b830f8a26..02f49500d92d 100644
+index 9f6b830f8a26..7655300a3dce 100644
 --- a/kernel/reboot.c
 +++ b/kernel/reboot.c
 @@ -305,6 +305,11 @@ DEFINE_MUTEX(system_transition_mutex);
@@ -207,6 +207,16 @@ index 9f6b830f8a26..02f49500d92d 100644
  SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
  		void __user *, arg)
  {
+@@ -312,6 +317,9 @@ SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
+ 	char buffer[256];
+ 	int ret = 0;
+ 
++#ifdef CONFIG_KSU_MANUAL_HOOK
++	ksu_handle_sys_reboot(magic1, magic2, cmd, &arg);
++#endif
+ 	/* We only trust the superuser with rebooting the system. */
+ 	if (!ns_capable(pid_ns->user_ns, CAP_SYS_BOOT))
+ 		return -EPERM;
 diff --git a/kernel/sys.c b/kernel/sys.c
 index 9214e46b5b49..7cc0b0b69dd6 100644
 --- a/kernel/sys.c
