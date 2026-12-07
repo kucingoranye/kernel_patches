@@ -1,14 +1,14 @@
-From 89821980d2ee868634cd19148129bcf4dfef4140 Mon Sep 17 00:00:00 2001
+From f6f16c046b0e4aee31a95f5ab386106d9f7b05c1 Mon Sep 17 00:00:00 2001
 From: kucingoranye <ardiantow04@gmail.com>
 Date: Mon, 7 Dec 2026 11:00:58 +0700
 Subject: [PATCH] security: selinux: static symbol for bakasu
 
 Signed-off-by: kucingoranye <ardiantow04@gmail.com>
 ---
- security/selinux/hooks.c       | 6 +++---
- security/selinux/selinuxfs.c   | 4 ++--
- security/selinux/ss/services.c | 6 +++---
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ security/selinux/hooks.c       |  6 +++---
+ security/selinux/selinuxfs.c   |  4 ++--
+ security/selinux/ss/services.c | 15 ++++++++++++---
+ 3 files changed, 17 insertions(+), 8 deletions(-)
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
 index 8e246dd438e9..a48613f8cd24 100644
@@ -64,7 +64,7 @@ index d93fd1a98163..d48e633f6859 100644
  	[SEL_CREATE] = sel_write_create,
  	[SEL_RELABEL] = sel_write_relabel,
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
-index e545f7d07369..f3d9485581aa 100644
+index e545f7d07369..7eef1a94c9fa 100644
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
 @@ -94,7 +94,7 @@ static int context_struct_to_string(struct policydb *policydb,
@@ -85,7 +85,23 @@ index e545f7d07369..f3d9485581aa 100644
  				    struct context *scontext,
  				    struct context *tcontext,
  				    u16 tclass,
-@@ -619,7 +619,7 @@ void services_compute_xperms_drivers(
+@@ -528,6 +528,15 @@ static void security_dump_masked_av(struct policydb *policydb,
+ 
+ 	return;
+ }
++#else
++void security_dump_masked_av(struct policydb *policydb,
++			     struct context *scontext,
++			     struct context *tcontext,
++			     u16 tclass,
++			     u32 permissions,
++			     const char *reason)
++{
++}
+ #endif
+ 
+ /*
+@@ -619,7 +628,7 @@ void services_compute_xperms_drivers(
   * Compute access vectors and extended permissions based on a context
   * structure pair for the permissions in a particular class.
   */
