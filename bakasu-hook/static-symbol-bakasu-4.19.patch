@@ -1,19 +1,28 @@
-From c03443ebc34fc8ca58d6b70a83b7655e4e218ac0 Mon Sep 17 00:00:00 2001
+From 89821980d2ee868634cd19148129bcf4dfef4140 Mon Sep 17 00:00:00 2001
 From: kucingoranye <ardiantow04@gmail.com>
-Date: Mon, 7 Dec 2026 10:45:03 +0700
+Date: Mon, 7 Dec 2026 11:00:58 +0700
 Subject: [PATCH] security: selinux: static symbol for bakasu
 
 Signed-off-by: kucingoranye <ardiantow04@gmail.com>
 ---
- security/selinux/hooks.c       | 4 ++--
- security/selinux/selinuxfs.c   | 2 +-
+ security/selinux/hooks.c       | 6 +++---
+ security/selinux/selinuxfs.c   | 4 ++--
  security/selinux/ss/services.c | 6 +++---
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 8e246dd438e9..837c6ca42da6 100644
+index 8e246dd438e9..a48613f8cd24 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
+@@ -238,7 +238,7 @@ static inline u32 task_sid(const struct task_struct *task)
+ 	return sid;
+ }
+ 
+-static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry);
++int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry);
+ 
+ /*
+  * Try reloading inode security labels that have been marked as invalid.  The
 @@ -1330,7 +1330,7 @@ static int selinux_genfs_get_sid(struct dentry *dentry,
  }
  
@@ -33,7 +42,7 @@ index 8e246dd438e9..837c6ca42da6 100644
  {
  	struct inode *inode = d_backing_inode(dentry);
 diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
-index d93fd1a98163..5705f373b444 100644
+index d93fd1a98163..d48e633f6859 100644
 --- a/security/selinux/selinuxfs.c
 +++ b/security/selinux/selinuxfs.c
 @@ -265,7 +265,7 @@ static int sel_mmap_handle_status(struct file *filp,
@@ -45,6 +54,15 @@ index d93fd1a98163..5705f373b444 100644
  	.open		= sel_open_handle_status,
  	.read		= sel_read_handle_status,
  	.mmap		= sel_mmap_handle_status,
+@@ -777,7 +777,7 @@ static ssize_t sel_write_relabel(struct file *file, char *buf, size_t size);
+ static ssize_t sel_write_user(struct file *file, char *buf, size_t size);
+ static ssize_t sel_write_member(struct file *file, char *buf, size_t size);
+ 
+-static ssize_t (*const write_op[])(struct file *, char *, size_t) = {
++ssize_t (*const write_op[])(struct file *, char *, size_t) = {
+ 	[SEL_ACCESS] = sel_write_access,
+ 	[SEL_CREATE] = sel_write_create,
+ 	[SEL_RELABEL] = sel_write_relabel,
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 index e545f7d07369..f3d9485581aa 100644
 --- a/security/selinux/ss/services.c
