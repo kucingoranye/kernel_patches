@@ -1,0 +1,51 @@
+From 7ec4501551ae6d66a5ee9604f638ed7b9660e265 Mon Sep 17 00:00:00 2001
+From: kucingoranye <ardiantow04@gmail.com>
+Date: Wed, 9 Dec 2026 08:42:59 +0700
+Subject: [PATCH] usb: mtu3: make UDC name configurable via Kconfig
+
+The USB gadget HAL binds the gadget by writing sys.usb.controller into /config/usb_gadget/g1/UDC. The MTU3 phone driver hardcodes the device (and therefore the UDC) name to musb-hdrc, so ROMs that expect another name (for example usb0) never get the gadget bound. UDC stays empty, the host sees nothing and the device only charges.
+
+Add USB_MTU3_UDC_NAME to select the name at build time. The default stays musb-hdrc, so existing behaviour is unchanged.
+
+Signed-off-by: kucingoranye <ardiantow04@gmail.com>
+---
+ drivers/usb/mtu3/Kconfig        | 14 ++++++++++++++
+ drivers/usb/mtu3/mtu3_plat_v2.c |  2 +-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/mtu3/Kconfig b/drivers/usb/mtu3/Kconfig
+index 521f72f65a18..fa6413ebab9e 100644
+--- a/drivers/usb/mtu3/Kconfig
++++ b/drivers/usb/mtu3/Kconfig
+@@ -61,4 +61,18 @@ config USB_MTU3_DEBUG
+ 	help
+ 	  Say Y here to enable debugging messages in the MTU3 Driver.
+ 
++config USB_MTU3_UDC_NAME
++	string "MTU3 UDC (gadget controller) name"
++	depends on USB_MTU3_PLAT_PHONE
++	default "musb-hdrc"
++	help
++	  Name of the MTU3 device, which is also the name of the UDC under
++	  /sys/class/udc. Android's USB gadget HAL binds the gadget by
++	  writing the value of the property sys.usb.controller into
++	  /config/usb_gadget/g1/UDC, so this must match what the ROM
++	  expects. Check "getprop sys.usb.controller" on the target ROM
++	  (for example "musb-hdrc" or "usb0").
++
++	  If unsure, keep "musb-hdrc".
++
+ endif
+diff --git a/drivers/usb/mtu3/mtu3_plat_v2.c b/drivers/usb/mtu3/mtu3_plat_v2.c
+index 4fd4cd6d8581..8f0e555606b2 100644
+--- a/drivers/usb/mtu3/mtu3_plat_v2.c
++++ b/drivers/usb/mtu3/mtu3_plat_v2.c
+@@ -601,7 +601,7 @@ static int mtu3_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, ssusb);
+ 	ssusb->dev = dev;
+ 
+-	dev_set_name(dev, "musb-hdrc");
++	dev_set_name(dev, "%s", CONFIG_USB_MTU3_UDC_NAME);
+ 	/*
+ 	 * fix uaf(use afer free) issue:backup pdev->name,
+ 	 * device_rename will free pdev->name

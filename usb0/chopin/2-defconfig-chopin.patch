@@ -1,0 +1,21 @@
+From ba380e70a57ee49677329a1295cbf280536e180f Mon Sep 17 00:00:00 2001
+From: kucingoranye <ardiantow04@gmail.com>
+Date: Wed, 9 Dec 2026 08:43:22 +0700
+Subject: [PATCH] arm64: configs: chopin: use usb0 as UDC name
+
+Match ROMs whose sys.usb.controller is usb0. ROMs that expect musb-hdrc need CONFIG_USB_MTU3_UDC_NAME="musb-hdrc".
+
+Signed-off-by: kucingoranye <ardiantow04@gmail.com>
+---
+ arch/arm64/configs/chopin_defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/chopin_defconfig b/arch/arm64/configs/chopin_defconfig
+index ad1b9d5cddae..f497448fc5b9 100644
+--- a/arch/arm64/configs/chopin_defconfig
++++ b/arch/arm64/configs/chopin_defconfig
+@@ -523,3 +523,4 @@ CONFIG_DMABUF_HEAPS=y
+ CONFIG_DMABUF_HEAPS_SYSTEM=y
+ CONFIG_DMABUF_HEAPS_MTK_MM=y
+ CONFIG_IP_NF_MATCH_RPFILTER=y
++CONFIG_USB_MTU3_UDC_NAME="usb0"
